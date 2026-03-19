@@ -120,8 +120,8 @@ float computeVisibilityPoint(vec4 shadow_coord, sampler2D shadow_tex) {
 
     float currentDepth = proj.z;
     
-    // 因为有了 Front-Face Culling，不再需要强力 Bias
-    // 设为极小值（甚至可以设为 0）
+ 
+
     float bias = 0.0005; 
 
     float shadow = 0.0;
@@ -130,7 +130,7 @@ float computeVisibilityPoint(vec4 shadow_coord, sampler2D shadow_tex) {
     for(int x = -1; x <= 1; ++x) {
         for(int y = -1; y <= 1; ++y) {
             float pcfDepth = texture(shadow_tex, proj.xy + vec2(x, y) * texelSize).r; 
-            // 只要当前深度比深度图里的背面深度大，就是阴影
+      
             shadow += (currentDepth > pcfDepth + bias) ? 0.4 : 1.0;
         }    
     }
@@ -179,11 +179,11 @@ void main() {
     }
 
 
-    // 平行光调用
+ 
     light_contribution += computeVisibility(o_shadow_coord_directional, u_shadow_tex_directional)
         * shadeDirectionalLight(u_material, u_lights_directional[0], o_vertex_normal_world, u_eye, o_vertex_position_world);
 
-    // 点光源调用
+
     light_contribution += computeVisibilityPoint(o_shadow_coord_point, u_shadow_tex_point)
         * shadePointLight(u_material, u_lights_point[0], o_vertex_normal_world, u_eye, o_vertex_position_world);
 

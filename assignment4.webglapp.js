@@ -102,15 +102,15 @@ class RenderPasses extends WebGlApp
         gl.enable(gl.CULL_FACE)
         gl.cullFace(gl.FRONT)
 
-        // 用普通 scene/phong shader，不要用 final shadow shader
-        this.scene.setShader(gl, this.shaders['2'])   // 这里改成你项目里 phong 的实际 key
+      
+        this.scene.setShader(gl, this.shaders['2']) 
         let shader = this.shaders['2']
 
         shader.use()
         shader.setUniform4x4f('u_v', shadow_v)
         shader.setUniform4x4f('u_p', shadow_p)
 
-        // 如果这个 shader 需要 eye，就顺手传一下
+    
         if (shader.setUniform3f) {
             let eye = shadow_camera.getEye()
             shader.setUniform3f('u_eye', eye)
@@ -118,7 +118,7 @@ class RenderPasses extends WebGlApp
 
         shader.unuse()
 
-        this.scene.render(gl, ['light'])   // floor 不要排除
+        this.scene.render(gl, ['light']) 
 
         gl.cullFace(gl.BACK)
         fbo.unbindFramebuffer(gl)
