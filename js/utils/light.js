@@ -166,10 +166,10 @@ class DirectionalLight extends Light {
         let dir = vec3.transformQuat(vec3.create(), [0.0, -1.0, 0.0], transform)
         vec3.normalize(dir, dir)
 
-        // 相机放在光方向反方向上，退开一段距离
+        
         let eye = vec3.scale(vec3.create(), dir, -radius * 2.0)
 
-        // 看向场景中心
+
         let center = vec3.fromValues(0.0, 0.0, 0.0)
 
         let cam = new OrthoCamera(
